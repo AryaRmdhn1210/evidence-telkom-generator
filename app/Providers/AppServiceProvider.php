@@ -24,6 +24,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if ($this->app->environment('production')) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+            config([
+                'dompdf.options.temp_dir' => sys_get_temp_dir(),
+                'dompdf.options.font_cache' => storage_path('framework/cache'),
+                'dompdf.options.font_dir' => storage_path('framework/cache'),
+                'dompdf.options.chroot' => [base_path(), sys_get_temp_dir()],
+            ]);
+        }
+
         // Nama bulan dan waktu relatif ("3 minggu yang lalu") mengikuti APP_LOCALE di .env
         Carbon::setLocale(config('app.locale'));
 

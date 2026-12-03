@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "outputDirectory": "public",
+  "framework": "container",
   "regions": ["sin1"],
   "functions": {
     "api/index.php": {
